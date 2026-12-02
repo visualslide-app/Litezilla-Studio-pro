@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS assets (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT '',
+  thumb TEXT,
+  w INTEGER NOT NULL,
+  h INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS assets_created ON assets (created DESC);

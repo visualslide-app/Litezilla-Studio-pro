@@ -1,5 +1,19 @@
 {
   "name": "litezilla-studio-pro",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "litezilla",
+      "database_id": "01ae9c69-90f9-4b10-bbf4-08ea8b386c88"
+    }
+  ]
 }

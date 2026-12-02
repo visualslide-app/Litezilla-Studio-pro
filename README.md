@@ -1,15 +1,18 @@
 # LiteZilla Studio Pro
 
-Editor de arte con puntos y plantillas para tableros de clavijas LED. Sitio estático, sin build.
+Editor de arte con puntos y plantillas para tableros de clavijas LED.
+La aplicación es un único `public/index.html`; la biblioteca en la nube usa un Worker con D1.
 
 ## Estructura
 
 - `public/index.html`: la aplicación completa
+- `src/worker.js`: sirve los archivos y la API `/api/assets` (Cloudflare D1)
+- `schema.sql`: tabla de la biblioteca
 - `wrangler.jsonc`: configuración de Cloudflare
 
-## Crear el repositorio en GitHub
+## Repositorio en GitHub
 
-GitHub no admite espacios ni mayúsculas arbitrarias en el nombre, así que se usa `Litezilla-Studio-pro`.
+GitHub no admite espacios en el nombre, así que se usa `Litezilla-Studio-pro`.
 
 ```bash
 cd Litezilla-Studio-pro
@@ -19,22 +22,20 @@ git commit -m "LiteZilla Studio: versión inicial"
 gh repo create Litezilla-Studio-pro --private --source=. --push
 ```
 
-Sin la CLI `gh`: crea el repositorio vacío en github.com y ejecuta
-`git remote add origin <URL>` y `git push -u origin main`.
-
 ## Desplegar en Cloudflare
 
-Opción A, conectada a GitHub (despliegue automático en cada push):
-Cloudflare Dashboard → Workers & Pages → Create → Import a repository → elige `Litezilla-Studio-pro`.
-Comando de build: vacío. Directorio de salida: `public`.
-
-Opción B, desde la terminal:
-
 ```bash
+npx wrangler d1 create litezilla          # copia el database_id en wrangler.jsonc
+npx wrangler d1 execute litezilla --remote --file=schema.sql
 npx wrangler deploy
 ```
 
-## Siguientes pasos
+Para despliegue automático: Workers & Pages → Import a repository → este repositorio.
+Comando de despliegue: `npx wrangler deploy`.
 
-Biblioteca en la nube: añadir una base D1 y una función en `functions/api/assets.js`.
-Importación de imágenes, patrones, lazo, texto y limitador por máscara siguen pendientes.
+## Biblioteca de activos
+
+Sin la API (por ejemplo, abriendo `index.html` directamente), la biblioteca guarda en el
+navegador (localStorage) y avisa de ello. Con el Worker y D1 se guarda en la nube.
+La API no tiene autenticación: cualquiera con la URL puede leer y escribir. Protégela con
+Cloudflare Access o añade un token antes de compartir el sitio.
